@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Copilot — AI-Powered Interview Preparation</title>
+    <meta name="description" content="Generate comprehensive interview prep packages with AI-powered gap analysis, targeted questions, and real company research.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🎯</span>
+                    <div>
+                        <h1 class="logo-text">Interview Copilot</h1>
+                        <p class="logo-sub">AI-Powered Interview Preparation</p>
+                    </div>
+                </div>
+                <div class="header-badge">
+                    <span class="badge-dot"></span>
+                    <span>Free &amp; Open Source</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Input Section -->
+            <section class="input-section" id="inputSection">
+                <!-- Company & Role -->
+                <div class="card card-company">
+                    <div class="card-header">
+                        <span class="card-icon">🏢</span>
+                        <h2>Company & Role</h2>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="company">Company Name</label>
+                            <input type="text" id="company" placeholder="e.g., Stripe, Airbnb, Notion"
+                                   class="input-field" autocomplete="off">
+                            <span class="input-hint">Enables live web research on their tech stack & culture</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="role">Role Title</label>
+                            <input type="text" id="role" placeholder="e.g., Senior Backend Engineer"
+                                   class="input-field" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Grid -->
+                <div class="upload-grid">
+                    <!-- JD Upload -->
+                    <div class="card card-upload" id="jdCard">
+                        <div class="card-header">
+                            <span class="card-icon">📋</span>
+                            <h2>Job Description</h2>
+                        </div>
+                        <div class="upload-zone" id="jdZone" data-target="jd">
+                            <div class="upload-placeholder" id="jdPlaceholder">
+                                <div class="upload-icon">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                                    </svg>
+                                </div>
+                                <p class="upload-text">Drag & drop a file here</p>
+                                <p class="upload-subtext">or click to browse • PDF, DOCX, TXT, MD</p>
+                                <input type="file" id="jdFile" class="file-input"
+                                       accept=".pdf,.docx,.txt,.md,.doc">
+                            </div>
+                            <div class="upload-file-info" id="jdFileInfo" style="display:none;">
+                                <span class="file-info-icon">📄</span>
+                                <span class="file-info-name" id="jdFileName"></span>
+                                <button class="file-info-remove" id="jdRemoveFile" title="Remove file">✕</button>
+                            </div>
+                        </div>
+                        <div class="paste-separator">
+                            <span>or paste text below</span>
+                        </div>
+                        <textarea id="jdText" class="text-input"
+                                  placeholder="Paste the job description here...&#10;&#10;Include responsibilities, requirements, tech stack, and any company values mentioned."
+                                  rows="8"></textarea>
+                    </div>
+
+                    <!-- Resume Upload -->
+                    <div class="card card-upload" id="resumeCard">
+                        <div class="card-header">
+                            <span class="card-icon">👤</span>
+                            <h2>Resume</h2>
+                        </div>
+                        <div class="upload-zone" id="resumeZone" data-target="resume">
+                            <div class="upload-placeholder" id="resumePlaceholder">
+                                <div class="upload-icon">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                                    </svg>
+                                </div>
+                                <p class="upload-text">Drag & drop a file here</p>
+                                <p class="upload-subtext">or click to browse • PDF, DOCX, TXT, MD</p>
+                                <input type="file" id="resumeFile" class="file-input"
+                                       accept=".pdf,.docx,.txt,.md,.doc">
+                            </div>
+                            <div class="upload-file-info" id="resumeFileInfo" style="display:none;">
+                                <span class="file-info-icon">📄</span>
+                                <span class="file-info-name" id="resumeFileName"></span>
+                                <button class="file-info-remove" id="resumeRemoveFile" title="Remove file">✕</button>
+                            </div>
+                        </div>
+                        <div class="paste-separator">
+                            <span>or paste text below</span>
+                        </div>
+                        <textarea id="resumeText" class="text-input"
+                                  placeholder="Paste your resume here...&#10;&#10;Include work experience, skills, education, and achievements."
+                                  rows="8"></textarea>
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <button class="cta-button" id="analyzeBtn">
+                    <span class="cta-icon">⚡</span>
+                    <span class="cta-text">Generate Prep Package</span>
+                    <span class="cta-sub">Research • Analyze • Engineer Questions</span>
+                </button>
+            </section>
+
+            <!-- Progress Section -->
+            <section class="progress-section" id="progressSection" style="display: none;">
+                <div class="card card-progress">
+                    <div class="progress-header">
+                        <div class="progress-spinner"></div>
+                        <h2>Preparing Your Interview Package</h2>
+                    </div>
+                    <div class="progress-steps" id="progressSteps">
+                        <div class="progress-step" data-step="1">
+                            <div class="step-indicator">
+                                <div class="step-dot"></div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-content">
+                                <h3>🔍 Researching Company</h3>
+                                <p>Searching tech stack, Glassdoor, engineering blog, GitHub repos...</p>
+                            </div>
+                        </div>
+                        <div class="progress-step" data-step="2">
+                            <div class="step-indicator">
+                                <div class="step-dot"></div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-content">
+                                <h3>🧠 Analyzing Skills & Gaps</h3>
+                                <p>Extracting keywords, matching skills with semantic similarity...</p>
+                            </div>
+                        </div>
+                        <div class="progress-step" data-step="3">
+                            <div class="step-indicator">
+                                <div class="step-dot"></div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-content">
+                                <h3>🎯 Engineering Questions</h3>
+                                <p>Generating 15 targeted questions + system design scenarios...</p>
+                            </div>
+                        </div>
+                        <div class="progress-step" data-step="4">
+                            <div class="step-indicator">
+                                <div class="step-dot"></div>
+                            </div>
+                            <div class="step-content">
+                                <h3>📦 Finalizing Package</h3>
+                                <p>Building and saving your prep document...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <!-- Results Header -->
+                <div class="results-header">
+                    <div class="results-score-card">
+                        <div class="score-ring" id="scoreRing">
+                            <svg viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="52" class="score-bg"/>
+                                <circle cx="60" cy="60" r="52" class="score-fill" id="scoreFill"/>
+                            </svg>
+                            <div class="score-value" id="scoreValue">0%</div>
+                        </div>
+                        <div class="score-label">Match Score</div>
+                    </div>
+                    <div class="results-stats">
+                        <div class="stat-item stat-green">
+                            <span class="stat-count" id="greenCount">0</span>
+                            <span class="stat-label">Green Flags</span>
+                        </div>
+                        <div class="stat-item stat-yellow">
+                            <span class="stat-count" id="yellowCount">0</span>
+                            <span class="stat-label">Yellow Flags</span>
+                        </div>
+                        <div class="stat-item stat-red">
+                            <span class="stat-count" id="redCount">0</span>
+                            <span class="stat-label">Red Flags</span>
+                        </div>
+                    </div>
+                    <div class="results-actions">
+                        <button class="action-btn" id="downloadBtn" title="Download as Markdown">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                            </svg>
+                            Download .md
+                        </button>
+                        <button class="action-btn action-btn-secondary" id="newAnalysisBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14M5 12h14"/>
+                            </svg>
+                            New Analysis
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rendered Markdown -->
+                <div class="card card-result">
+                    <div class="result-content" id="resultContent"></div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section" id="errorSection" style="display: none;">
+                <div class="card card-error">
+                    <div class="error-icon">⚠️</div>
+                    <h2>Something went wrong</h2>
+                    <p id="errorMessage"></p>
+                    <button class="action-btn" id="retryBtn">Try Again</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Interview Copilot • Built with HuggingFace Models • 100% Free & Local</p>
+        </footer>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
